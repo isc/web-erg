@@ -1,5 +1,19 @@
+/* Page height comes from percentages, never from 100vh / 100dvh / svh / lvh: in the app installed
+   on Android, Chrome counts the status bar in all of them although the page does not cover it, so a
+   page sized that way overflows by 60-70 px and scrolls for nothing. html covers at least the
+   screen, body stretches over it, and main grows inside body. */
+html {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+body {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
 main.container {
-  min-height: 100vh;
+  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -44,6 +58,13 @@ main.container {
   display: flex;
   gap: 1rem;
   align-items: end;
+}
+
+/* Pico caps a dialog at calc(100vh - 2 × spacing): on Android, a tall one (the library) overflowed
+   the screen by the status bar's height. The dialog itself covers the screen, so 100 % is what was
+   meant. */
+dialog > article {
+  max-height: calc(100% - var(--pico-spacing) * 2);
 }
 
 .library-content {
